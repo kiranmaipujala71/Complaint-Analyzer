@@ -21,7 +21,7 @@ class Severity(BaseModel):
 
 def build_app(llm=None):
     # Step 3: configure the LLM
-    llm = llm or init_chat_model("openai/gpt-oss-20b",
+    llm = llm or init_chat_model("openai/gpt-oss-120b",
                                  model_provider="groq", max_retries=3)
 
     # Steps 4 and 5: prompts, parsers and chains
