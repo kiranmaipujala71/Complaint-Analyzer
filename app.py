@@ -12,7 +12,7 @@ def handle(text):
         return str(error), {}
     except Exception as error:
         print(error)
-        return "Something went wrong. Please try again.", {}
+        return f"Error: {type(error)._name_}: {str(error)[:300]}", {}
     return ticket["reply"], ticket
 
 
@@ -27,4 +27,4 @@ demo = gr.Interface(
 if __name__ == "__main__":
     port = os.getenv("PORT")  # set by the hosting service
     demo.launch(server_name="0.0.0.0" if port else "127.0.0.1",
-                server_port=int(port or 7860))
+                server_port=int(port or 7860),share=True)
