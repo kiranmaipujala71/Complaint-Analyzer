@@ -5,3 +5,4 @@ langchain-google-genai==4.6.1
 langfuse==5.3.0
 redis==8.2.1
 python-dotenv
+langchain-groq
