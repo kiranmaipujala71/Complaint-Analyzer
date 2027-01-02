@@ -22,8 +22,7 @@ class Score(BaseModel):
     politeness: int = Field(ge=1, le=5, description="Reply is polite and suitable")
 
 
-judge = init_chat_model(os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
-                        model_provider="google_genai").with_structured_output(Score)
+judge = init_chat_model("openai/gpt-oss-20b", model_provider="groq").with_structured_output(Score)
 correct, scores = 0, []
 for text, expected in DATA:
     ticket = run(text)

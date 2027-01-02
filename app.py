@@ -12,7 +12,7 @@ def handle(text):
         return str(error), {}
     except Exception as error:
         print(error)
-        return f"Error: {type(error)._name_}: {str(error)[:300]}", {}
+        return f"Error: {type(error).__name__}: {str(error)[:300]}", {}
     return ticket["reply"], ticket
 
 

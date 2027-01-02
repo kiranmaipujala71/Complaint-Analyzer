@@ -43,7 +43,10 @@ def tracing_config():
     if not os.getenv("LANGFUSE_SECRET_KEY"):
         return {}
     from langfuse.langchain import CallbackHandler
-    return {"callbacks": [CallbackHandler()], "run_name": "complaint-analyzer"}
+    os.environ["LANGFUSE_BASE_URL"] = "https://us.cloud.langfuse.com"
+    os.environ["LANGFUSE_HOST"] = "https://us.cloud.langfuse.com"
+    handler = CallbackHandler()
+    return {"callbacks": [handler], "run_name": "complaint-analyzer"}
 
 
 def run(text, llm=None, cache=None):

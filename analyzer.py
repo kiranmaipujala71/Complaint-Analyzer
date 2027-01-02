@@ -1,6 +1,7 @@
 import os
 from typing import Literal
-
+from langfuse import get_client
+from langfuse.langchain import CallbackHandler
 from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
 from langchain_core.output_parsers import PydanticOutputParser, StrOutputParser
@@ -20,8 +21,8 @@ class Severity(BaseModel):
 
 def build_app(llm=None):
     # Step 3: configure the LLM
-    llm = llm or init_chat_model(os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
-                                 model_provider="google_genai", max_retries=3)
+    llm = llm or init_chat_model("openai/gpt-oss-20b",
+                                 model_provider="groq", max_retries=3)
 
     # Steps 4 and 5: prompts, parsers and chains
     def chain(task, parser=StrOutputParser()):
@@ -94,4 +95,10 @@ def build_app(llm=None):
 def analyze(text, llm=None):
     if not text.strip():
         raise ValueError("Enter a complaint first.")
-    return build_app(llm).invoke(text)
+    handler = CallbackHandler()
+    result = build_app(llm).invoke(
+        text,
+        config={"callbacks": [handler], "run_name": "complaint-analysis"},
+    )
+    get_client().flush()
+    return result
